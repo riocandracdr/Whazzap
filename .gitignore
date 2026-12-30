@@ -1,0 +1,16 @@
+/target
+*.log
+/dist
+/.env*
+/prefs
+/session/
+*.db
+*.db-*
+*.bin
+*.pdb
+*.exe
+*.zip
+*.pem
+*.key
+*.tmp
+.cargo-ok

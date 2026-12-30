@@ -1,0 +1,35 @@
+[package]
+name = "whazzap"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced = {version="0.13", default-features=false, features=["tiny-skia","fira-sans","qr_code","tokio","image-without-codecs"]}
+image={version="0.25",default-features=false,features=["jpeg","png","webp"]}
+rfd={version="0.15",default-features=false}
+ureq={version="3.3",default-features=false,features=["rustls-no-provider","rustls-webpki-roots"]}
+qrcode={version="=0.13.0",default-features=false}
+whatsapp-rust = {version="=0.9.0",features=["voip","voip-control"]}
+cpal="0.16"
+tokio = {version="1",features=["full"]}
+chrono="0.4"
+serde={version="1",features=["derive"]}
+serde_json="1"
+windows-registry="0.6"
+windows={version="0.62",features=["Media_Capture","Media_MediaProperties","Storage_Streams","Foundation","UI_Notifications","Data_Xml_Dom","Win32_Security_Cryptography","Win32_Foundation"]}
+[profile.release]
+opt-level=1
+
+
+[dev-dependencies]
+whatsapp-rust-tokio-transport={version="=0.9.0",default-features=false}
+
+[build-dependencies]
+tiny-skia="0.11.4"
+embed-resource="3"
+
+[patch.crates-io]
+iced_graphics={path="vendor-iced-graphics"}
+
+
+
