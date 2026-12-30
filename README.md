@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Rust-2024-CE422B" alt="Rust 2024">
     <img src="https://img.shields.io/badge/Whazzap-0.1.0-005F36" alt="Versi 0.1.0">
   </p>
-  <p><a href="#mulai-cepat">Mulai cepat</a> · <a href="#fitur">Fitur</a> · <a href="#privasi">Privasi</a> · <a href="CHANGELOG.md">Changelog</a></p>
+  <p><a href="https://riocandracdr.github.io/Whazzap/">Website &amp; unduhan</a> · <a href="#mulai-cepat">Mulai cepat</a> · <a href="#fitur">Fitur</a> · <a href="#privasi">Privasi</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
 Whazzap menampilkan percakapan WhatsApp di jendela Windows dengan tema terang dan gelap, pencarian isi chat, serta notifikasi yang menyembunyikan isi pesan. Antarmukanya menggunakan Iced dan perender Tiny Skia. Koneksi perangkat memakai [whatsapp-rust 0.9.0](https://github.com/oxidezap/whatsapp-rust).

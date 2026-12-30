@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6fbf3">
+  <meta name="description" content="Whazzap adalah klien WhatsApp pihak ketiga untuk Windows 11. Cari percakapan, kirim pesan dan buka riwayat chat langsung dari desktop.">
+  <link rel="icon" href="assets/whazzap.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Whazzap — Chat WhatsApp di Windows 11</title>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="assets/whazzap.png" alt="" width="36" height="36">Whazzap</a>
+    <nav aria-label="Navigasi"><a href="#fitur">Fitur</a><a href="#instalasi">Instalasi</a><a href="#privasi">Privasi</a></nav>
+    <a class="repo" href="https://github.com/riocandracdr/Whazzap">GitHub <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span> Windows 11 &nbsp; / &nbsp; x64</div>
+        <h1>WhatsApp di<br>desktop <em>Anda.</em></h1>
+        <p>Temukan pesan lama, lanjutkan percakapan grup, dan balas chat dari satu jendela Windows.</p>
+        <div class="actions"><a class="primary" href="Whazzap-0.1.0-x64.zip" download><span aria-hidden="true">↓</span> Unduh untuk Windows</a><a href="#instalasi">Cara instalasi ↓</a></div>
+        <small>Versi 0.1.0 · ZIP · Installer tanpa tanda tangan digital</small>
+      </div>
+      <div class="preview" aria-label="Pratinjau Whazzap dengan data fiktif">
+        <div class="window">
+          <div class="title"><img src="assets/whazzap.png" alt="" width="19" height="19">Whazzap <span class="dot"></span><b>DEMO</b><span class="controls">− □ ×</span></div>
+          <div class="desk">
+            <aside aria-hidden="true"><i>&#xe0c9;</i><i>&#xe917;</i><i>&#xf233;</i><i>&#xf0d4;</i><i>&#xe8b8;</i></aside>
+            <div class="list">
+              <h3>Chat</h3>
+              <div class="search"><i>&#xef7a;</i> Cari percakapan</div>
+              <div class="filters"><span>Semua</span><span>Belum dibaca</span></div>
+              <div class="contact chosen"><span class="avatar">RK</span><div><strong>Rina Kartika</strong><small>Sampai ketemu!</small></div><time>09:42</time></div>
+              <div class="contact"><span class="avatar lilac">TP</span><div><strong>Tim Produk</strong><small>Jadwal rapat besok</small></div><time>09:15</time></div>
+              <div class="contact"><span class="avatar blue">BS</span><div><strong>Budi Santoso</strong><small>Terima kasih!</small></div><time>08:50</time></div>
+            </div>
+            <div class="thread">
+              <div class="recipient"><span class="avatar">RK</span>Rina Kartika <i>&#xef7a;</i></div>
+              <div class="messages">
+                <span class="today">Hari ini</span>
+                <div class="bubble">Kita jadi ketemu di taman jam 10?<time>09:38</time></div>
+                <div class="bubble mine">Jadi! Aku bawa kopi untuk kita ☕<time>09:40 <i>&#xe877;</i></time></div>
+                <div class="bubble">Sampai ketemu!<time>09:42</time></div>
+              </div>
+              <div class="composer"><i>&#xe813;</i><span>Ketik pesan</span><i>&#xe163;</i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="fitur" class="features">
+      <div class="wrap">
+        <div class="eyebrow">Fitur Whazzap</div>
+        <h2>Percakapan sehari-hari.</h2>
+        <div class="columns">
+          <article><i>&#xef7a;</i><h3>Cari isi chat</h3><p>Tekan Ctrl+F untuk mencari kata dalam percakapan. Gunakan filter Belum dibaca untuk menemukan chat yang menunggu balasan.</p></article>
+          <article><i>&#xf233;</i><h3>Chat pribadi dan grup</h3><p>Kirim teks, gambar, atau rekaman suara. Draf tiap percakapan tersimpan selama aplikasi terbuka.</p></article>
+          <article><i>&#xe7f5;</i><h3>Notifikasi yang ringkas</h3><p>Banner Windows menampilkan pemberitahuan pesan baru tanpa menampilkan isi percakapan.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap guide" id="instalasi">
+      <div><div class="eyebrow">Mulai menggunakan</div><h2>Pasang dan tautkan.</h2><p>Untuk media dan panggilan video, siapkan FFmpeg dengan FFplay, libopus, dan libx264. Panggilan langsung memerlukan mikrofon yang aktif.</p><a href="SHA256SUMS.txt">Periksa checksum SHA256 ↗</a></div>
+      <ol>
+        <li><strong>Ekstrak paket ZIP</strong><p>Jalankan installer Whazzap dan ketik y untuk memasang aplikasi di menu Start.</p></li>
+        <li><strong>Buka Whazzap</strong><p>Pilih Sambungkan perangkat untuk menampilkan QR.</p></li>
+        <li><strong>Pindai dari ponsel</strong><p>Di WhatsApp, buka Perangkat tertaut → Tautkan perangkat. Pindai QR di layar komputer.</p></li>
+      </ol>
+    </section>
+    <section class="wrap privacy" id="privasi">
+      <div><h2>Privasi dan batasan</h2><p>Windows DPAPI melindungi cache teks. Database sesi dan gambar lokal mengikuti izin profil Windows. Untuk menghapusnya, pilih Pengaturan → Perangkat Tertaut → Keluar dari akun.</p></div>
+      <div><p>Whazzap adalah klien pihak ketiga tanpa afiliasi dengan WhatsApp atau Meta. Penggunaannya dapat menyebabkan pembatasan akun.</p><a href="https://github.com/riocandracdr/Whazzap/blob/main/VERIFICATION.md">Lihat hasil pengujian ↗</a></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="./"><img src="assets/whazzap.png" width="28" height="28" alt="">Whazzap</a><a href="https://github.com/riocandracdr/Whazzap">Kode sumber ↗</a></footer>
+</body>
+</html>
