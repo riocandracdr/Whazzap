@@ -70,7 +70,7 @@ jobs:
           base="Whazzap-${VERSION}-x64"
           gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes \
             --title "Whazzap $GITHUB_REF_NAME" \
-            --notes "Windows 11 x64. Installer tanpa tanda tangan digital. Periksa SHA256SUMS.txt sebelum menjalankan aplikasi. Whazzap adalah klien pihak ketiga." \
+            --notes "Whazzap masih dalam pengembangan awal. Beberapa fitur bisa belum stabil. Windows 11 x64. Installer tanpa tanda tangan digital. Periksa SHA256SUMS.txt sebelum menjalankan aplikasi. Whazzap adalah klien pihak ketiga." \
             "$base.exe" "$base-Setup.exe" "$base.zip" SHA256SUMS.txt
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest
 

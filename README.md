@@ -13,7 +13,7 @@
 
 Whazzap menampilkan percakapan WhatsApp di jendela Windows dengan tema terang dan gelap, pencarian isi chat, serta notifikasi yang menyembunyikan isi pesan. Antarmukanya menggunakan Iced dan perender Tiny Skia. Koneksi perangkat memakai [whatsapp-rust 0.9.0](https://github.com/oxidezap/whatsapp-rust).
 
-> Whazzap tidak berafiliasi dengan WhatsApp atau Meta. Penggunaan klien pihak ketiga dapat melanggar ketentuan layanan dan menyebabkan pembatasan akun.
+> **Whazzap masih dalam pengembangan awal.** Beberapa fitur bisa belum stabil. Whazzap tidak berafiliasi dengan WhatsApp atau Meta. Penggunaan klien pihak ketiga dapat melanggar ketentuan layanan dan menyebabkan pembatasan akun.
 
 ## Fitur
 

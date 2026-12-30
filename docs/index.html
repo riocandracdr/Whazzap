@@ -7,6 +7,7 @@
   <meta name="description" content="Whazzap adalah klien WhatsApp pihak ketiga untuk Windows 11. Cari percakapan, kirim pesan dan buka riwayat chat langsung dari desktop.">
   <link rel="icon" href="assets/whazzap.png">
   <link rel="stylesheet" href="style.css">
+  <script src="downloads.js" defer></script>
   <title>Whazzap — Chat WhatsApp di Windows 11</title>
 </head>
 <body>
@@ -22,7 +23,7 @@
         <h1>WhatsApp di<br>desktop <em>Anda.</em></h1>
         <p>Temukan pesan lama, lanjutkan percakapan grup, dan balas chat dari satu jendela Windows.</p>
         <div class="actions"><a class="primary" href="https://github.com/riocandracdr/Whazzap/releases/latest"><span aria-hidden="true">↓</span> Unduh untuk Windows</a><a href="#instalasi">Cara instalasi ↓</a></div>
-        <small>Rilis terbaru di GitHub · EXE atau ZIP · Installer tanpa tanda tangan digital</small>
+        <small><strong>Masih dalam pengembangan awal.</strong> Beberapa fitur bisa belum stabil. Installer belum ditandatangani.</small>
       </div>
       <div class="preview" aria-label="Pratinjau Whazzap dengan data fiktif">
         <div class="window">
@@ -63,10 +64,17 @@
       </div>
     </section>
     <section class="wrap guide" id="instalasi">
-      <div><div class="eyebrow">Mulai menggunakan</div><h2>Pasang dan tautkan.</h2><p>Untuk media dan panggilan video, siapkan FFmpeg dengan FFplay, libopus, dan libx264. Panggilan langsung memerlukan mikrofon yang aktif.</p><a href="https://github.com/riocandracdr/Whazzap/releases/latest/download/SHA256SUMS.txt">Periksa checksum SHA256 ↗</a></div>
+      <div><div class="eyebrow">Mulai menggunakan</div><h2>Pasang dan tautkan.</h2><p>Untuk media dan panggilan video, siapkan FFmpeg dengan FFplay, libopus, dan libx264. Panggilan langsung memerlukan mikrofon yang aktif.</p>
+        <div class="downloads" aria-label="File rilis Windows">
+          <a href="https://github.com/riocandracdr/Whazzap/releases/latest" data-file="-Setup.exe">Installer EXE ↓</a>
+          <a href="https://github.com/riocandracdr/Whazzap/releases/latest" data-file=".exe">EXE mandiri ↓</a>
+          <a href="https://github.com/riocandracdr/Whazzap/releases/latest" data-file=".zip">Paket ZIP ↓</a>
+          <a href="https://github.com/riocandracdr/Whazzap/releases/latest/download/SHA256SUMS.txt">Checksum SHA256 ↓</a>
+        </div>
+      </div>
       <ol>
-        <li><strong>Unduh installer EXE atau paket ZIP</strong><p>Jika memilih ZIP, ekstrak dulu paketnya. Jalankan installer Whazzap dan ketik y untuk memasang aplikasi di menu Start.</p></li>
-        <li><strong>Buka Whazzap</strong><p>Pilih Sambungkan perangkat untuk menampilkan QR.</p></li>
+        <li><strong>Unduh installer atau EXE mandiri</strong><p>Jika memilih ZIP, ekstrak dulu paketnya. Jalankan installer dan pilih Ya. Whazzap akan terbuka otomatis. EXE mandiri bisa langsung dijalankan.</p></li>
+        <li><strong>Buka Whazzap</strong><p>Untuk membuka kembali aplikasi yang sudah terpasang, cari Whazzap di menu Start. Pilih Sambungkan perangkat untuk menampilkan QR.</p></li>
         <li><strong>Pindai dari ponsel</strong><p>Di WhatsApp, buka Perangkat tertaut → Tautkan perangkat. Pindai QR di layar komputer.</p></li>
       </ol>
     </section>
