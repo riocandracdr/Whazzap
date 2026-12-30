@@ -1203,7 +1203,7 @@ fn settings_view(a: &App) -> Element<'_, Msg> {
 4=>page=page.push(profile).push(card(column![text("Perangkat Tertaut").font(bold()).size(16),text("Keluar akan mencabut perangkat ini dan menghapus sesi serta riwayat lokal. Periksa perangkat tertaut di ponsel setelah keluar.").color(muted).size(14),button(if a.confirm{"Konfirmasi hapus sesi lokal"}else{"Keluar dari akun"}).style(button::danger).on_press_maybe((!a.logout).then_some(Msg::Logout))].spacing(16).into())),
 5=>page=page.push(card(column![text("Penyimpanan").size(16).font(bold()),text(format!("{} chat   ·   {} pesan dalam aplikasi",a.chats.len(),a.chats.iter().map(|c|c.lines.len()).sum::<usize>())),text("Cache lokal menyimpan hingga 200 pesan per chat untuk 300 chat terakhir.").color(muted).size(14)].spacing(12).into())),
 6=>page=page.push(shortcuts),
-_=>page=page.push(details("Tentang Whazzap 0.1.0","Klien pihak ketiga yang tidak berafiliasi dengan WhatsApp atau Meta. Penggunaan dapat menyebabkan pembatasan akun.")).push(details("Bantuan","Gunakan Perangkat tertaut pada ponsel untuk memindai QR. Arahkan kursor ke titik di atas untuk memeriksa koneksi.")),
+_=>page=page.push(details(concat!("Tentang Whazzap ",env!("WHAZZAP_DISPLAY_VERSION")),"Klien pihak ketiga yang tidak berafiliasi dengan WhatsApp atau Meta. Penggunaan dapat menyebabkan pembatasan akun.")).push(details("Bantuan","Gunakan Perangkat tertaut pada ponsel untuk memindai QR. Arahkan kursor ke titik di atas untuk memeriksa koneksi.")),
 }
     row![
         container(menu)

@@ -3,7 +3,8 @@ fn main() -> io::Result<()> {
     let dir = PathBuf::from(env::var_os("APPDATA").ok_or(io::ErrorKind::NotFound)?)
         .join(r"Microsoft\Windows\Start Menu\Programs\Whazzap");
     println!(
-        "Whazzap 0.1.0 | Klien tidak resmi\nPasang di {}? [y/N]",
+        "Whazzap {} | Klien tidak resmi\nPasang di {}? [y/N]",
+        env!("WHAZZAP_VERSION"),
         dir.display()
     );
     let mut answer = String::new();

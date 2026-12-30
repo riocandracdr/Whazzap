@@ -6,7 +6,7 @@
     <a href="https://github.com/riocandracdr/Whazzap/actions/workflows/windows.yml"><img src="https://github.com/riocandracdr/Whazzap/actions/workflows/windows.yml/badge.svg" alt="Build Windows"></a>
     <img src="https://img.shields.io/badge/Windows-11%20x64-0078D4" alt="Windows 11 x64">
     <img src="https://img.shields.io/badge/Rust-2024-CE422B" alt="Rust 2024">
-    <img src="https://img.shields.io/badge/Whazzap-0.1.0-005F36" alt="Versi 0.1.0">
+    <img src="https://img.shields.io/github/v/release/riocandracdr/Whazzap?color=005F36" alt="Versi terbaru">
   </p>
   <p><a href="https://riocandracdr.github.io/Whazzap/">Website</a> · <a href="https://github.com/riocandracdr/Whazzap/releases/latest">Unduh versi terbaru</a> · <a href="#mulai-cepat">Mulai cepat</a> · <a href="#fitur">Fitur</a> · <a href="#privasi">Privasi</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
@@ -48,6 +48,19 @@ Ponsel menentukan riwayat yang tersedia. Untuk mengambil pesan lebih lama, buka 
 ### Installer Windows
 
 Jalankan `./release.ps1` di PowerShell 7. Folder `dist/` berisi installer, ZIP, checksum SHA256 dan pemberitahuan lisensi. Bandingkan hash dengan `Get-FileHash` sebelum menjalankan installer. Masukkan `y` untuk memasang aplikasi di menu Start pengguna. Installer belum ditandatangani.
+
+### Rilis otomatis
+
+Push tag stabil dengan format `vMAJOR.MINOR.PATCH` untuk menjalankan build Windows, tes offline dan pemeriksaan instalasi di profil sementara. Versi tag menentukan nama paket serta versi di installer dan halaman Tentang. Setelah semua pemeriksaan lulus, GitHub Actions menerbitkan EXE mandiri, installer EXE, ZIP dan `SHA256SUMS.txt` di GitHub Releases.
+
+Contoh untuk versi berikutnya
+
+```powershell
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+Push ke main, pull request dan pemicu manual hanya menghasilkan artefak Actions. Untuk menguji paket secara lokal, jalankan `./release.ps1 -Version 0.1.1` lalu `./verify-package.ps1 -Version 0.1.1` dalam proses PowerShell terpisah.
 
 ### Pintasan
 

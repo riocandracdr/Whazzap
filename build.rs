@@ -60,6 +60,10 @@ fn logo(size: u32) -> Pixmap {
 }
 
 fn main() {
+    println!("cargo:rerun-if-env-changed=WHAZZAP_VERSION");
+    let version =
+        env::var("WHAZZAP_VERSION").unwrap_or_else(|_| env::var("CARGO_PKG_VERSION").unwrap());
+    println!("cargo:rustc-env=WHAZZAP_DISPLAY_VERSION={version}");
     println!("cargo:rerun-if-changed=build.rs");
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let sizes = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256];

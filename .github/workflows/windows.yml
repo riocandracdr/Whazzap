@@ -3,22 +3,74 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ['v*.*.*']
   pull_request:
 permissions:
   contents: read
 jobs:
   package:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -cnotmatch '^v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))$') {
+              throw 'Expected vMAJOR.MINOR.PATCH'
+            }
+            $version = $Matches[1]
+          } else {
+            $version = (cargo metadata --no-deps --locked --format-version 1 | ConvertFrom-Json).packages[0].version
+          }
+          "WHAZZAP_VERSION=$version" >> $env:GITHUB_ENV
+          "version=$version" >> $env:GITHUB_OUTPUT
       - run: rustup update stable
       - run: cmake --version
       - run: cargo fmt --check
       - run: cargo test --release --locked
       - run: ./release.ps1
+      - run: ./verify-package.ps1 -Version $env:WHAZZAP_VERSION
       - uses: actions/upload-artifact@v4
         with:
-          name: Whazzap-Windows-x64
-          path: dist/
+          name: Whazzap-Windows-x64-${{ steps.version.outputs.version }}
+          if-no-files-found: error
+          path: |
+            dist/Whazzap-${{ steps.version.outputs.version }}-x64.exe
+            dist/Whazzap-${{ steps.version.outputs.version }}-x64-Setup.exe
+            dist/Whazzap-${{ steps.version.outputs.version }}-x64.zip
+            dist/SHA256SUMS.txt
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Whazzap-Windows-x64-${{ needs.package.outputs.version }}
+          path: dist
+      - name: Verify and publish
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict SHA256SUMS.txt
+          base="Whazzap-${VERSION}-x64"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes \
+            --title "Whazzap $GITHUB_REF_NAME" \
+            --notes "Windows 11 x64. Installer tanpa tanda tangan digital. Periksa SHA256SUMS.txt sebelum menjalankan aplikasi. Whazzap adalah klien pihak ketiga." \
+            "$base.exe" "$base-Setup.exe" "$base.zip" SHA256SUMS.txt
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
 
