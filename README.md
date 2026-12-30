@@ -47,7 +47,7 @@ Ponsel menentukan riwayat yang tersedia. Untuk mengambil pesan lebih lama, buka 
 
 ### Installer Windows
 
-Jalankan `./release.ps1` di PowerShell 7. Folder `dist/` berisi installer, ZIP, checksum SHA256 dan pemberitahuan lisensi. Bandingkan hash dengan `Get-FileHash` sebelum menjalankan installer. Masukkan `y` untuk memasang aplikasi di menu Start pengguna. Installer belum ditandatangani.
+Jalankan `./release.ps1` di PowerShell 7. Folder `dist/` berisi installer, ZIP, checksum SHA256 dan pemberitahuan lisensi. Bandingkan hash dengan `Get-FileHash` sebelum menjalankan installer. Pilih **Ya** untuk memasang aplikasi di menu Start dan langsung membukanya. Installer belum ditandatangani.
 
 ### Rilis otomatis
 

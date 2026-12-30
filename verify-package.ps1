@@ -18,10 +18,21 @@ foreach ($file in $expected[0..1]) {
 }
 $env:APPDATA = "$root/profile"
 $env:LOCALAPPDATA = "$root/local"
-$result = 'y' | & "$root/package/$base-Setup.exe"
-if (($result -join "`n") -notmatch [regex]::Escape("Whazzap $Version |")) { throw 'Versi installer tidak sesuai' }
+$installer = "$root/package/$base-Setup.exe"
+for ($attempt = 0; $attempt -lt 2; $attempt++) {
+    $setup = Start-Process $installer -ArgumentList '--silent' -Wait -PassThru
+    if ($setup.ExitCode -ne 0) { throw "Installer gagal dengan kode $($setup.ExitCode)" }
+}
 $installed = "$root/profile/Microsoft/Windows/Start Menu/Programs/Whazzap/Whazzap.exe"
 if ((Get-FileHash $installed).Hash -ne (Get-FileHash "dist/$base.exe").Hash) {
     throw 'EXE hasil instalasi berbeda'
 }
-Write-Host "Checksum, ZIP dan instalasi Whazzap $Version terverifikasi."
+$app = Start-Process $installed -PassThru
+try {
+    Start-Sleep -Seconds 4
+    $app.Refresh()
+    if ($app.HasExited) { throw "Whazzap berhenti saat startup dengan kode $($app.ExitCode)" }
+} finally {
+    if (!$app.HasExited -and (!$app.CloseMainWindow() -or !$app.WaitForExit(5000))) { $app.Kill() }
+}
+Write-Host "Checksum, ZIP, instalasi ulang dan startup Whazzap $Version terverifikasi."

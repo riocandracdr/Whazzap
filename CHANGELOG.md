@@ -1,3 +1,9 @@
+# Whazzap 0.1.1
+
+- Installer Windows menggunakan dialog konfirmasi dan membuka Whazzap setelah instalasi.
+- Paket rilis menyertakan EXE mandiri, installer, ZIP dan checksum SHA256.
+- Build Windows menguji instalasi ulang dan startup sebelum publikasi.
+
 # Whazzap 0.1.0 · 30 Desember 2026
 - Pairing QR, pencarian chat pribadi, pengiriman dan penerimaan teks, waktu, tanda terima dan jumlah pesan belum dibaca.
 - Riwayat per percakapan, cache DPAPI, tema, notifikasi Windows dan koneksi ulang.
